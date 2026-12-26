@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اسمع، توقّع، ابنِ</title>
+<meta name="description" content="نشاط تفاعلي عن أشكال الجزيئات في كيمياء الصف الحادي عشر: يسمع الطالب، ثم يتوقع، ثم يرى المجسم.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="activity.css">
+</head>
+<body>
+<main>
+<header>
+  <p class="muted"><a href="../">الصفحة الرئيسة</a> · كيمياء الصف الحادي عشر · النشاط <bdi dir="ltr">1</bdi></p>
+  <h1>اسمع، توقّع، ابنِ</h1>
+  <div class="line"><p data-say="a1-19">تسمع الفكرة، ثم تتوقع شكل الجزيء، ثم تراه مجسمًا وتديره.</p><button type="button" class="say" data-play="a1-19">▶ استمع</button></div>
+</header>
+<div class="bar">
+  <div class="row between"><strong id="scoreText" aria-live="polite"></strong><span class="muted" id="goal">الهدف: <bdi dir="ltr">5</bdi></span></div>
+  <div class="track"><div class="fill" id="scoreFill"></div></div>
+</div>
+
+<section class="card" aria-labelledby="s1">
+  <div class="step"><span class="num">1</span><h2 id="s1">اسمع</h2></div>
+  <div class="line"><p class="muted" data-say="a1-20">ضع السماعة واضغط «استمع». الجملة التي تُقرأ تتلون.</p><button type="button" class="say" data-play="a1-20">▶ استمع</button></div>
+  <div id="reading">
+    <p data-say="a1-01">الإلكترونات تحمل شحنة سالبة، والشحنات المتشابهة تتنافر.</p>
+    <p data-say="a1-02">حول الذرة المركزية في الجزيء أزواج من الإلكترونات.</p>
+    <p data-say="a1-03">بعض هذه الأزواج يربط الذرة المركزية بذرة أخرى، ونسميه زوجًا رابطًا.</p>
+    <p data-say="a1-04">وبعضها لا يربط شيئًا، ونسميه زوجًا حرًّا.</p>
+    <p data-say="a1-05">كل الأزواج تتنافر، فتبتعد عن بعضها إلى أقصى مسافة ممكنة.</p>
+    <p data-say="a1-06">هذا الابتعاد هو الذي يحدد شكل الجزيء في الفراغ.</p>
+    <p data-say="a1-07">هذه هي نظرية تنافر أزواج إلكترونات التكافؤ.</p>
+    <p data-say="a1-08">الزوج الحر يدفع أقوى من الزوج الرابط، فيضيّق الزاوية بين الروابط.</p>
+    <p data-say="a1-09">لذلك نعدّ الأزواج الرابطة والأزواج الحرة أولًا، ثم نتوقع الشكل.</p>
+  </div>
+  <div class="row">
+    <button type="button" id="listen" data-play="a1-01 a1-02 a1-03 a1-04 a1-05 a1-06 a1-07 a1-08 a1-09">▶ استمع</button>
+    <button type="button" id="stop" class="ghost">■ أوقف</button>
+    <label class="row muted" for="rate">السرعة
+      <select id="rate"><option value="0.8">بطيئة</option><option value="1" selected>عادية</option><option value="1.2">سريعة</option></select></label>
+  </div>
+  <p class="muted" id="voiceNote" role="status"></p>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="step"><span class="num">2</span><h2 id="s2">توقّع</h2></div>
+  <div class="line"><p data-say="a1-21">اختر جزيئًا، ثم توقع شكله وزاويته قبل أن تراه.</p><button type="button" class="say" data-play="a1-21">▶ استمع</button></div>
+  <div class="chips" id="chips"></div>
+  <bdi class="formula" dir="ltr" id="formula"></bdi>
+  <div class="line"><p id="pairs"></p><button type="button" class="say" id="sayPairs">▶ استمع</button></div>
+  <div role="radiogroup" aria-labelledby="qShape" class="group">
+    <div class="line"><strong id="qShape" data-say="a1-28">ما شكل الجزيء؟</strong><button type="button" class="say" data-play="a1-28">▶ استمع</button></div>
+    <div class="opts" id="shapeOpts"></div>
+  </div>
+  <div role="radiogroup" aria-labelledby="qAngle" class="group">
+    <div class="line"><strong id="qAngle" data-say="a1-29">كم زاوية الرابطة تقريبًا؟</strong><button type="button" class="say" data-play="a1-29">▶ استمع</button></div>
+    <div class="opts" id="angleOpts"></div>
+  </div>
+  <div class="row"><button type="button" id="check">تحقق من توقعي</button><span id="needPick" role="status" data-say="a1-30"></span></div>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="step"><span class="num">3</span><h2 id="s3">ابنِ وشاهد</h2></div>
+  <div class="line"><p data-say="a1-31">توقّع أولًا، ثم يظهر المجسم. اسحبه أو استخدم الأسهم لتديره.</p><button type="button" class="say" data-play="a1-31">▶ استمع</button></div>
+  <div id="stage" tabindex="0" role="group" aria-label="مجسم الجزيء. استخدم الأسهم لتديره."><div id="veil">الجزيء مخفي</div></div>
+  <div id="result" role="status"><strong id="verdict">نتيجتك تظهر هنا.</strong><p id="why"></p></div>
+  <div class="row"><button type="button" class="ghost" id="sayResult" disabled>▶ استمع إلى النتيجة</button><button type="button" id="next" disabled>الجزيء التالي ◀</button></div>
+  <div class="line"><p class="muted" data-say="a1-32">الرمادي كربون، والأحمر أكسجين، والأبيض هيدروجين، والأزرق نيتروجين، والوردي بورون، والأخضر فلور، والأصفر كبريت. والفص الشفاف زوج حر.</p><button type="button" class="say" data-play="a1-32">▶ استمع</button></div>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="step"><span class="num">4</span><h2 id="s4">اشرح بصوتك</h2></div>
+  <div class="line"><p data-say="a1-37">اضغط «ابدأ الدقيقة»، ثم اشرح جزيئًا واحدًا بصوتك.</p><button type="button" class="say" data-play="a1-37">▶ استمع</button></div>
+  <ol class="prompts">
+    <li><div class="line"><span data-say="a1-10">كم زوجًا رابطًا وكم زوجًا حرًّا حول الذرة المركزية؟</span><button type="button" class="say" data-play="a1-10">▶ استمع</button></div></li>
+    <li><div class="line"><span data-say="a1-11">ما الشكل الذي توقعته، وما الشكل الصحيح؟</span><button type="button" class="say" data-play="a1-11">▶ استمع</button></div></li>
+    <li><div class="line"><span data-say="a1-12">لماذا أخذ الجزيء هذا الشكل؟</span><button type="button" class="say" data-play="a1-12">▶ استمع</button></div></li>
+  </ol>
+  <div class="row"><bdi id="clock" dir="ltr" role="timer">1:00</bdi><button type="button" id="timer">ابدأ الدقيقة</button><button type="button" class="ghost" id="rec" hidden>● سجّل صوتي</button></div>
+  <p id="recNote" role="status"></p>
+  <div id="recOut" class="row" hidden><audio id="recPlay" controls></audio><a class="button" id="recSave">نزّل التسجيل</a></div>
+  <div class="line"><p class="muted" data-say="a1-38">تسجيلك يبقى في جهازك. لا يُرفع إلى أي مكان.</p><button type="button" class="say" data-play="a1-38">▶ استمع</button></div>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <h2 id="s5">للمعلم</h2>
+  <div class="line"><p class="muted" data-say="a1-39">يخدم النشاط هدفين: الإجابة شفهيًا بعد الاستماع، وتوقع الشكل والزاوية لستة جزيئات والإصابة في خمسة. تُحسب المحاولة الأولى فقط. العصا تمثل الرابطة، أحادية كانت أو ثنائية.</p><button type="button" class="say" data-play="a1-39">▶ استمع</button></div>
+  <div class="row"><button type="button" class="ghost" id="reset">ابدأ من جديد</button></div>
+</section>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="../assets/js/reader.js"></script>
+<script src="activity.js"></script>
+</body>
+</html>
