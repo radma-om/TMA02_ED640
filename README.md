@@ -11,7 +11,8 @@
 - بُنيت الصفحات بمساعدة Claude Code.
 - الصوت مولّد مسبقًا بـ ElevenLabs، بنموذج Eleven v4 Turbo (`eleven_v4_turbo`).
 - الصوت: Mohammed Falahy - Calm، ومعرّفه `2zldB3qI9i9bkcac9EkN`.
-- المجسمات بمكتبة Three.js (r128) من cdnjs، والخط IBM Plex Sans Arabic من Google Fonts.
+- المجسمات بمكتبة Three.js (r128) من cdnjs، والخط Tajawal من Google Fonts.
+- في أعلى كل صفحة زر للوضع النهاري/الليلي وأزرار لحجم الخط (100% إلى 150%). الاختيار يُحفظ في المتصفح ويسري على كل الأنشطة.
 
 ## الخصوصية
 
