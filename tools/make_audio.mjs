@@ -53,14 +53,21 @@ const { items } = JSON.parse(fs.readFileSync(path.join(dir, 'texts.json'), 'utf8
 const out = opt('out') ?? path.join(dir, 'audio');
 fs.mkdirSync(out, { recursive: true });
 let sent = 0, made = 0, skipped = 0;
+const queue = [];
 for (const it of items) {
   if (only && it.id !== only) continue;
   const file = path.join(out, only && opt('out') ? `${it.id}-${voice}.mp3` : it.file);
   if (fs.existsSync(file)) { skipped++; continue; } // لا يُصرف الرصيد مرتين
   const text = it.say ?? it.text;
-  sent += text.length;
-  if (dry) continue;
-  try { fs.writeFileSync(file, await speak(text)); made++; console.log('ok', it.id, text.length); }
-  catch (err) { console.error('فشل', it.id, err.message); process.exitCode = 1; break; }
+  if (dry) sent += text.length; else queue.push({ id: it.id, file, text });
 }
+// ثلاثة اتصالات معًا. أول خطأ يوقف الباقي.
+await Promise.all([1, 2, 3].map(async () => {
+  while (queue.length && !process.exitCode) {
+    const { id, file, text } = queue.shift();
+    sent += text.length;
+    try { fs.writeFileSync(file, await speak(text)); made++; console.log('ok', id, text.length); }
+    catch (err) { console.error('فشل', id, err.message); process.exitCode = 1; }
+  }
+}));
 console.log(dry ? `أحرف ستُرسل: ${sent}` : `ملفات جديدة: ${made}، متخطّاة: ${skipped}، أحرف أُرسلت: ${sent}`);

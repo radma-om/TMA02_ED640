@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر المساعد الذكي</title>
+<meta name="description" content="تجربة تبريد التبخر للماء والإيثانول والأسيتون في كيمياء الصف الحادي عشر، بالاستماع والإملاء والمجسمات.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="activity.css">
+</head>
+<body>
+<main>
+<header>
+  <p class="muted"><a href="../">الصفحة الرئيسة</a> · كيمياء الصف الحادي عشر · النشاط <bdi dir="ltr">2</bdi></p>
+  <h1>مختبر المساعد الذكي</h1>
+  <div class="line"><p data-say="a2-18">تجربة قصيرة: أي سائل يبرد أكثر عندما يتبخر؟</p><button type="button" class="say" data-play="a2-18">▶ استمع</button></div>
+  <label class="row muted" for="rate">سرعة الصوت
+    <select id="rate"><option value="0.8">بطيئة</option><option value="1" selected>عادية</option><option value="1.2">سريعة</option></select></label>
+  <p class="muted" id="voiceNote" role="status"></p>
+</header>
+
+<section class="card" aria-labelledby="s1">
+  <div class="step"><span class="num">1</span><h2 id="s1" tabindex="-1">السلامة أولًا</h2></div>
+  <ul class="plain safety"><li data-say="a2-01">الإيثانول والأسيتون سريعا الاشتعال.</li><li data-say="a2-02">لا لهب ولا شرارة قرب التجربة.</li><li data-say="a2-03">شغّلوا التهوية أو افتحوا النوافذ.</li><li data-say="a2-04">استخدموا كميات صغيرة فقط.</li><li data-say="a2-05">البسوا النظارات الواقية.</li><li data-say="a2-06">لا تبدؤوا قبل أن يأذن المعلم.</li></ul>
+  <div class="row"><button type="button" class="ghost" data-play="a2-01 a2-02 a2-03 a2-04 a2-05 a2-06">▶ استمع إلى السلامة</button><button type="button" id="gate">سمعت وفهمت</button></div>
+</section>
+
+<div id="lab" hidden>
+<section class="card" aria-labelledby="s2">
+  <div class="step"><span class="num">2</span><h2 id="s2" tabindex="-1">أدوار الفريق</h2></div>
+  <div class="line"><p data-say="a2-19">وزّعوا الأدوار الثلاثة قبل البدء.</p><button type="button" class="say" data-play="a2-19">▶ استمع</button></div>
+  <ul class="plain roles"><li><strong>قائد التقنية</strong><div class="line"><p data-say="a2-15">يشغّل الصفحة، ويستمع إلى التعليمات، ويسجّل القراءات.</p><button type="button" class="say" data-play="a2-15">▶ استمع</button></div></li><li><strong>مسؤول القياس</strong><div class="line"><p data-say="a2-16">يغمس الميزان، ويعلن الدرجة بصوت واضح.</p><button type="button" class="say" data-play="a2-16">▶ استمع</button></div></li><li><strong>مسؤول السلامة والوقت</strong><div class="line"><p data-say="a2-17">يراقب السلامة، ويشغّل مؤقت الدقيقتين.</p><button type="button" class="say" data-play="a2-17">▶ استمع</button></div></li></ul>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="step"><span class="num">3</span><h2 id="s3" tabindex="-1">توقّعوا</h2></div>
+  <div role="radiogroup" aria-labelledby="qPredict" class="group">
+    <div class="line"><strong id="qPredict" data-say="a2-20">أي سائل سيبرد أكثر؟ اختاروا قبل القياس.</strong><button type="button" class="say" data-play="a2-20">▶ استمع</button></div>
+    <div class="opts" id="predict"></div>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="step"><span class="num">4</span><h2 id="s4" tabindex="-1">اقرأ لي</h2></div>
+  <ol class="steps"><li><div class="line"><p data-say="a2-07">لفّوا ورق ترشيح حول مستودع ميزان الحرارة.</p><button type="button" class="say" data-play="a2-07">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-08">اغمسوا المستودع في السائل.</p><button type="button" class="say" data-play="a2-08">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-09">سجّلوا درجة البداية.</p><button type="button" class="say" data-play="a2-09">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-10">أخرجوا الميزان وشغّلوا المؤقت، ثم سجّلوا أقل درجة خلال دقيقتين.</p><button type="button" class="say" data-play="a2-10">▶ استمع</button></div></li></ol>
+  <div class="row"><bdi id="clock" dir="ltr" role="timer">2:00</bdi><button type="button" id="timer">ابدأ الدقيقتين</button></div>
+  <p id="timeUp" role="status" data-say="a2-22"></p>
+  <div class="line"><p data-say="a2-21">كرّروا الخطوات الأربع لكل سائل، بورقة ترشيح جديدة.</p><button type="button" class="say" data-play="a2-21">▶ استمع</button></div>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <div class="step"><span class="num">5</span><h2 id="s5" tabindex="-1">اكتب عني</h2></div>
+  <div class="line"><p data-say="a2-23">سجّلوا درجتين لكل سائل. استخدموا الأزرار، أو اكتبوا الرقم، أو انطقوه.</p><button type="button" class="say" data-play="a2-23">▶ استمع</button></div>
+  <div id="needPredict"><div class="line"><p data-say="a2-25">توقّعوا أولًا، ثم سجّلوا القراءات.</p><button type="button" class="say" data-play="a2-25">▶ استمع</button></div></div>
+  <div id="readings"></div>
+  <p id="readErr" class="err" role="status"></p>
+  <div id="micNote"><div class="line"><p class="muted" data-say="a2-24">الإملاء خدمة من المتصفح، وقد يُرسل صوتك إلى شركة المتصفح. الأزرار لا ترسل شيئًا.</p><button type="button" class="say" data-play="a2-24">▶ استمع</button></div></div>
+  <div id="result" hidden>
+    <div class="line"><strong data-say="a2-27">الترتيب من الأكثر تبريدًا إلى الأقل:</strong><button type="button" class="say" id="sayRank">▶ استمع</button></div>
+    <ol id="rank"></ol>
+    <p id="verdict" role="status"></p>
+  </div>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <div class="step"><span class="num">6</span><h2 id="s6" tabindex="-1">جسّم لي</h2></div>
+  <div class="line"><p data-say="a2-34">اختاروا جزيئًا، ثم اسحبوه أو استخدموا الأسهم. اللون الذهبي يبيّن مجموعة OH.</p><button type="button" class="say" data-play="a2-34">▶ استمع</button></div>
+  <div class="row" id="mols"></div>
+  <div id="stage" tabindex="0" role="group" aria-label="مجسم الجزيء. استخدم الأسهم لتديره."><div id="veil" hidden></div></div>
+  <div class="line"><p id="molText"></p><button type="button" class="say" id="sayMol">▶ استمع</button></div>
+  <div class="line"><p class="muted" data-say="a2-41">الرمادي كربون، والأحمر أكسجين، والأبيض هيدروجين.</p><button type="button" class="say" data-play="a2-41">▶ استمع</button></div>
+</section>
+
+<section class="card" aria-labelledby="s7">
+  <div class="step"><span class="num">7</span><h2 id="s7" tabindex="-1">فسّروا بصوتكم</h2></div>
+  <div class="line"><p data-say="a2-38">أجيبوا بصوتكم. لا تكتبوا شيئًا.</p><button type="button" class="say" data-play="a2-38">▶ استمع</button></div>
+  <ol class="steps"><li><div class="line"><p data-say="a2-11">أي سائل برد أكثر، وكم الفرق؟</p><button type="button" class="say" data-play="a2-11">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-12">لماذا يبرد الميزان عندما يتبخر السائل؟</p><button type="button" class="say" data-play="a2-12">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-13">كيف ترتبون السوائل حسب القوى بين الجزيئات؟ وما دليلكم؟</p><button type="button" class="say" data-play="a2-13">▶ استمع</button></div></li><li><div class="line"><p data-say="a2-14">ما علاقة مجموعة OH بسرعة التبخر؟</p><button type="button" class="say" data-play="a2-14">▶ استمع</button></div></li></ol>
+</section>
+
+<section class="card" aria-labelledby="s8">
+  <h2 id="s8">للمعلم</h2>
+  <div class="line"><p class="muted" data-say="a2-40">تستخدم هذه الصفحة أدوات المتصفح فقط. تطبيق «المساعد الذكي» في الخطة تصميم لم يُنفَّذ.</p><button type="button" class="say" data-play="a2-40">▶ استمع</button></div>
+  <div class="row"><button type="button" class="ghost" id="reveal" aria-expanded="false" aria-controls="expected">أظهر النتيجة المتوقعة</button><button type="button" class="ghost" id="reset">ابدأ من جديد</button></div>
+  <div id="expected" hidden><div class="line"><p data-say="a2-39">المتوقع: الأسيتون يبرد أكثر، ثم الإيثانول، ثم الماء. الروابط الهيدروجينية في الماء أقوى، فيتبخر أبطأ.</p><button type="button" class="say" data-play="a2-39">▶ استمع</button></div></div>
+</section>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" integrity="sha384-CI3ELBVUz9XQO+97x6nwMDPosPR5XvsxW2ua7N1Xeygeh1IxtgqtCkGfQY9WWdHu" crossorigin="anonymous"></script>
+<script src="../assets/js/reader.js"></script>
+<script src="activity.js"></script>
+</body>
+</html>
