@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تقرير المبتكر بالصوت</title>
+<meta name="description" content="يملي الطالب تقريره بصوته، ثم يراجعه بالاستماع، ثم يتدرب على عرض مشروعه. نشاط في كيمياء الصف الحادي عشر.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="activity.css">
+</head>
+<body>
+<main>
+<header>
+  <p class="muted"><a href="../">الصفحة الرئيسة</a> · كيمياء الصف الحادي عشر · النشاط <bdi dir="ltr">3</bdi></p>
+  <h1>تقرير المبتكر بالصوت</h1>
+  <div class="line"><p data-say="a3-14">تحكي تجربتك بصوتك، ثم تسمع تقريرك وتصححه، ثم تعرض مشروعك.</p><button type="button" class="say" data-play="a3-14">▶ استمع</button></div>
+  <label class="row muted" for="rate">سرعة الصوت
+    <select id="rate"><option value="0.8">بطيئة</option><option value="1" selected>عادية</option><option value="1.2">سريعة</option></select></label>
+  <p class="muted" id="voiceNote" role="status"></p>
+</header>
+<div class="bar" id="bar">
+  <div class="row between"><strong id="count"></strong><span class="muted">الهدف: <bdi dir="ltr">150</bdi></span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+</div>
+
+<section class="card" aria-labelledby="s1">
+  <div class="step"><span class="num">1</span><h2 id="s1">احكِ تقريرك</h2></div>
+  <div class="line"><p data-say="a3-15">اضغط «أملِ» وتكلّم، ثم اضغط «أوقف». ويمكنك الكتابة بلوحة المفاتيح.</p><button type="button" class="say" data-play="a3-15">▶ استمع</button></div>
+  <div id="micNote"><div class="line"><p class="muted" data-say="a3-16">الإملاء خدمة من المتصفح، وقد يُرسل صوتك إلى شركة المتصفح. الكتابة بلوحة المفاتيح لا ترسل شيئًا.</p><button type="button" class="say" data-play="a3-16">▶ استمع</button></div></div>
+  <div id="micErr" role="status" hidden><div class="line"><p class="err" data-say="a3-27">لم يعمل الإملاء. اسمح بالميكروفون، أو اكتب بلوحة المفاتيح.</p><button type="button" class="say" data-play="a3-27">▶ استمع</button></div></div>
+  <div class="part">
+    <h3 id="h0">الفرضية</h3>
+    <div class="line"><p id="q0" data-say="a3-01">ماذا توقعت أن يحدث؟ ولماذا؟</p><button type="button" class="say" data-play="a3-01">▶ استمع</button></div>
+    <textarea id="t0" rows="4" lang="ar" aria-labelledby="h0 q0"></textarea>
+    <p class="interim" id="i0" aria-hidden="true"></p>
+    <div class="row"><button type="button" class="mic" data-i="0" hidden>🎤 أملِ</button><button type="button" class="ghost undo" data-i="0" hidden>تراجع عن الإملاء</button></div>
+  </div>
+  <div class="part">
+    <h3 id="h1">الطريقة</h3>
+    <div class="line"><p id="q1" data-say="a3-02">ماذا فعلت خطوة بخطوة؟ وما الأدوات؟</p><button type="button" class="say" data-play="a3-02">▶ استمع</button></div>
+    <textarea id="t1" rows="4" lang="ar" aria-labelledby="h1 q1"></textarea>
+    <p class="interim" id="i1" aria-hidden="true"></p>
+    <div class="row"><button type="button" class="mic" data-i="1" hidden>🎤 أملِ</button><button type="button" class="ghost undo" data-i="1" hidden>تراجع عن الإملاء</button></div>
+  </div>
+  <div class="part">
+    <h3 id="h2">النتائج</h3>
+    <div class="line"><p id="q2" data-say="a3-03">ماذا لاحظت أو قست؟ اذكر رقمًا واحدًا على الأقل.</p><button type="button" class="say" data-play="a3-03">▶ استمع</button></div>
+    <textarea id="t2" rows="4" lang="ar" aria-labelledby="h2 q2"></textarea>
+    <p class="interim" id="i2" aria-hidden="true"></p>
+    <div class="row"><button type="button" class="mic" data-i="2" hidden>🎤 أملِ</button><button type="button" class="ghost undo" data-i="2" hidden>تراجع عن الإملاء</button></div>
+  </div>
+  <div class="part">
+    <h3 id="h3">التفسير</h3>
+    <div class="line"><p id="q3" data-say="a3-04">لماذا حدث ذلك؟ اربطه بشكل الجزيئات أو بالقوى بينها.</p><button type="button" class="say" data-play="a3-04">▶ استمع</button></div>
+    <textarea id="t3" rows="4" lang="ar" aria-labelledby="h3 q3"></textarea>
+    <p class="interim" id="i3" aria-hidden="true"></p>
+    <div class="row"><button type="button" class="mic" data-i="3" hidden>🎤 أملِ</button><button type="button" class="ghost undo" data-i="3" hidden>تراجع عن الإملاء</button></div>
+  </div>
+  <div class="part">
+    <h3 id="h4">ما تعلمته</h3>
+    <div class="line"><p id="q4" data-say="a3-05">ما أهم شيء تعلمته؟ وماذا ستغيّر في المرة القادمة؟</p><button type="button" class="say" data-play="a3-05">▶ استمع</button></div>
+    <textarea id="t4" rows="4" lang="ar" aria-labelledby="h4 q4"></textarea>
+    <p class="interim" id="i4" aria-hidden="true"></p>
+    <div class="row"><button type="button" class="mic" data-i="4" hidden>🎤 أملِ</button><button type="button" class="ghost undo" data-i="4" hidden>تراجع عن الإملاء</button></div>
+  </div>
+  <div id="reached" hidden><div class="line"><p class="good" data-say="a3-17">وصلت إلى 150 كلمة. أحسنت.</p><button type="button" class="say" data-play="a3-17">▶ استمع</button></div></div>
+</section>
+
+<section class="card" aria-labelledby="s2">
+  <div class="step"><span class="num">2</span><h2 id="s2">راجع بأذنك</h2></div>
+  <div class="line"><p data-say="a3-18">اضغط «اقرأ تقريري» واستمع إلى كل جملة. إن سمعت خطأ، فارجع وصحّحه.</p><button type="button" class="say" data-play="a3-18">▶ استمع</button></div>
+  <div id="preview"></div>
+  <div class="row"><button type="button" id="read">▶ اقرأ تقريري</button></div>
+  <div id="noVoice" role="status" hidden><div class="line"><p class="err" data-say="a3-19">لا يوجد صوت عربي محفوظ في جهازك. أضف العربية من إعدادات الصوت، أو استخدم القارئ الشامل.</p><button type="button" class="say" data-play="a3-19">▶ استمع</button></div></div>
+  <div id="empty" role="status" hidden><div class="line"><p class="err" data-say="a3-20">اكتب أو أملِ جملة واحدة أولًا.</p><button type="button" class="say" data-play="a3-20">▶ استمع</button></div></div>
+</section>
+
+<section class="card" aria-labelledby="s3">
+  <div class="step"><span class="num">3</span><h2 id="s3">تأكّد بنفسك</h2></div>
+  <div class="line"><p data-say="a3-21">ضع علامة على ما أنجزته.</p><button type="button" class="say" data-play="a3-21">▶ استمع</button></div>
+  <ul class="checks"><li><div class="line"><label><input type="checkbox" id="c0"><span data-say="a3-06">في تقريري الأقسام الخمسة كلها.</span></label><button type="button" class="say" data-play="a3-06">▶ استمع</button></div></li><li><div class="line"><label><input type="checkbox" id="c1"><span data-say="a3-07">وصل تقريري إلى 150 كلمة.</span></label><button type="button" class="say" data-play="a3-07">▶ استمع</button></div></li><li><div class="line"><label><input type="checkbox" id="c2"><span data-say="a3-08">سمعت تقريري كاملًا من أوله إلى آخره.</span></label><button type="button" class="say" data-play="a3-08">▶ استمع</button></div></li><li><div class="line"><label><input type="checkbox" id="c3"><span data-say="a3-09">صحّحت كل جملة لم تكن واضحة عند السماع.</span></label><button type="button" class="say" data-play="a3-09">▶ استمع</button></div></li></ul>
+</section>
+
+<section class="card" aria-labelledby="s4">
+  <div class="step"><span class="num">4</span><h2 id="s4">انسخ تقريرك</h2></div>
+  <div class="row"><button type="button" id="copy">انسخ</button><button type="button" class="ghost" id="clear">امسح التقرير</button></div>
+  <div id="copied" role="status" hidden><div class="line"><p class="good" data-say="a3-22">نُسخ التقرير. الصقه في Word أو OneNote.</p><button type="button" class="say" data-play="a3-22">▶ استمع</button></div></div>
+  <div id="copyErr" role="status" hidden><div class="line"><p class="err" data-say="a3-23">لم ينجح النسخ. حدّد النص وانسخه بنفسك.</p><button type="button" class="say" data-play="a3-23">▶ استمع</button></div></div>
+  <div class="line"><p class="muted" data-say="a3-24">تقريرك محفوظ في هذا المتصفح فقط. امسحه إن كان الجهاز مشتركًا.</p><button type="button" class="say" data-play="a3-24">▶ استمع</button></div>
+</section>
+
+<section class="card" aria-labelledby="s5">
+  <div class="step"><span class="num">5</span><h2 id="s5">اعرض مشروعك</h2></div>
+  <div class="line"><p data-say="a3-25">فيديو من دقيقتين. اضغط «ابدأ التدريب» وتكلّم عن كل فقرة في وقتها.</p><button type="button" class="say" data-play="a3-25">▶ استمع</button></div>
+  <ol class="video" id="video"><li data-sec="30"><div class="between row"><strong>المشكلة</strong><bdi dir="ltr" class="time">0:30</bdi></div><div class="line"><p data-say="a3-10">ما المشكلة التي أردت حلها؟</p><button type="button" class="say" data-play="a3-10">▶ استمع</button></div></li><li data-sec="30"><div class="between row"><strong>الحل</strong><bdi dir="ltr" class="time">0:30</bdi></div><div class="line"><p data-say="a3-11">ما الذي صممته أو برمجته؟</p><button type="button" class="say" data-play="a3-11">▶ استمع</button></div></li><li data-sec="45"><div class="between row"><strong>التجربة</strong><bdi dir="ltr" class="time">0:45</bdi></div><div class="line"><p data-say="a3-12">كيف جرّبته؟ وماذا حدث؟</p><button type="button" class="say" data-play="a3-12">▶ استمع</button></div></li><li data-sec="15"><div class="between row"><strong>نصيحتي</strong><bdi dir="ltr" class="time">0:15</bdi></div><div class="line"><p data-say="a3-13">بماذا تنصح من يبدأ مشروعًا مثله؟</p><button type="button" class="say" data-play="a3-13">▶ استمع</button></div></li></ol>
+  <div class="row"><bdi id="clock" dir="ltr" role="timer">2:00</bdi><button type="button" id="train">ابدأ التدريب</button></div>
+  <div id="trainEnd" role="status" hidden><div class="line"><p class="good" data-say="a3-26">انتهى الوقت. أحسنت.</p><button type="button" class="say" data-play="a3-26">▶ استمع</button></div></div>
+</section>
+
+<section class="card" aria-labelledby="s6">
+  <h2 id="s6">للمعلم</h2>
+  <div class="line"><p class="muted" data-say="a3-28">يخدم النشاط ثلاثة أهداف: كتابة تقرير من 150 كلمة بالإملاء، ومراجعته بالاستماع دون مساعدة، وعرض المشروع.</p><button type="button" class="say" data-play="a3-28">▶ استمع</button></div>
+</section>
+</main>
+<script src="../assets/js/reader.js"></script>
+<script src="activity.js"></script>
+</body>
+</html>
